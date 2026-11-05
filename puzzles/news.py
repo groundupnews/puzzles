@@ -115,7 +115,9 @@ def is_news_url(url):
 
 
 def _meta(page, name):
-    match = re.search(rf'<meta (?:property|name)="{re.escape(name)}" content="([^"]*)"', page)
+    match = re.search(
+        rf'<meta\s+(?:property|name)="{re.escape(name)}"\s+content="([^"]*)"', page
+    )
     return unescape(match.group(1)).strip() if match else ""
 
 
