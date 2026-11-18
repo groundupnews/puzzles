@@ -316,6 +316,9 @@
          font-weight: 700;
          color: var(--game-deep);
      }
+     #target-solution-words .target-missed {
+         color: var(--danger);
+     }
      #target-navigator {
          display: flex;
          justify-content: space-between;
@@ -463,7 +466,7 @@
                     <p id="target-solution-toggle">Show solution</p>
                     <p id="target-solution-words" style="display:none;">
                         <span class="target-9-letter-word">{{target.nineLetterWord}}</span>
-                        {{target.wordsWithoutNineLetter}}
+                        {% for w in target.splitWords %}{% if w|length != 9 %}<span>{{w}}</span> {% endif %}{% endfor %}
                     </p>
                 </div>
             {% endif %}
@@ -1095,6 +1098,9 @@
              solutionToggle.addEventListener("click", function(e) {
                  var solutionText = document.getElementById("target-solution-words");
                  if (solutionText.style.display == "none") {
+                     for (var span of solutionText.querySelectorAll("span"))
+                         span.classList.toggle("target-missed",
+                                               !usedWords.includes(span.textContent));
                      solutionText.style.display = "block";
                      solutionToggle.textContent = "Hide solution";
                  } else {

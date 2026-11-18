@@ -88,9 +88,6 @@ class Target(models.Model):
     def hashedNineLetterWord(self):
         return target.hashCode(self.nineLetterWord())
 
-    def wordsWithoutNineLetter(self):
-        return ' '.join([w for w in self.splitWords() if len(w) != 9])
-
     def __str__(self):
         return str(self.pk) + "-" + str(self.number) + ":" + self.letters
 
