@@ -381,6 +381,17 @@ function toggleBlock(i) {
   document.getElementById("blocks-pct").textContent = pct + "% of cells blocked";
 }
 
+// Empties every cell's letter and/or every clue, after the setter confirms.
+// Blocks are kept. One undo step, so Ctrl+Z brings it all back.
+function clearGrid(letters, clues, what) {
+  if (!confirm(`Clear all ${what}?`)) return;
+  if (letters) state.cells = state.cells.map(() => "");
+  if (clues) state.clues = {};
+  markDirty();
+  pushHistory();
+  render();
+}
+
 // Clicking a cell moves the cursor there. Clicking the cell that's already
 // focused instead flips the typing direction (Across/Down), matching the
 // common crossword-app convention for re-clicking the active cell.
@@ -398,7 +409,8 @@ svg.addEventListener("click", (e) => {
 // Backspace/Delete clear the current cell (or retreat/advance over an
 // already-empty one), arrow keys move the cursor and wrap around the grid
 // edges, "." flips direction, Tab/Shift+Tab jump to the next/previous slot,
-// space toggles a block, and "[" / "]" trigger fetch-answers / fetch-clues.
+// space toggles a block, "[" / "]" trigger fetch-answers / fetch-clues, and
+// "@" / "#" / "!" clear all letters / all clues / both.
 svg.addEventListener("keydown", (e) => {
   const r = rowOf(state.cursor);
   const c = colOf(state.cursor);
@@ -453,6 +465,15 @@ svg.addEventListener("keydown", (e) => {
   } else if (e.key === "]") {
     e.preventDefault();
     doFetchClues();
+  } else if (e.key === "@") {
+    e.preventDefault();
+    clearGrid(true, false, "letters");
+  } else if (e.key === "#") {
+    e.preventDefault();
+    clearGrid(false, true, "clues");
+  } else if (e.key === "!") {
+    e.preventDefault();
+    clearGrid(true, true, "letters and clues");
   } else if (/^[a-zA-Z]$/.test(e.key) && !e.ctrlKey && !e.metaKey) {
     e.preventDefault();
     if (!state.blocks.has(state.cursor)) {
