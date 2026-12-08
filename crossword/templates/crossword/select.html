@@ -105,7 +105,9 @@ form through their form="archive-filter" attribute.{% endcomment %}
   </tbody>
 </table>
 </div>
-{% if not crosswords %}<p>No matching crosswords.</p>{% endif %}
+{% if crosswords %}
+<p class="gu-dateline">Showing {{ crosswords|length }} of {{ paginator.count }} crossword{{ paginator.count|pluralize }}</p>
+{% else %}<p>No matching crosswords.</p>{% endif %}
 {% include "pager.html" %}
 {% else %}
 <p>No crosswords yet.{% if perms.crossword.can_generate_crosswords %} <a href="{% url 'crossword_add' %}">Create one.</a>{% endif %}</p>
